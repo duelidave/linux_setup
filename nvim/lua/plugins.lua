@@ -60,14 +60,30 @@ return {
     },
     { "nvim-telescope/telescope-fzf-native.nvim", build = "make" },
 
-    -- Treesitter (commit vor nvim-0.10-Pflicht)
+    -- Treesitter (master = klassische configs-API; `main` waere der Rewrite)
     {
         "nvim-treesitter/nvim-treesitter",
-        commit = "v0.9.2",
+        branch = "master",
         build = ":TSUpdate",
         config = function()
             require("config.nvim-treesitter")
         end,
+    },
+
+    -- Markdown direkt im Buffer gerendert (Ueberschriften, Codebloecke,
+    -- Tabellen, Checkboxen). Im Insert-Mode faellt die Zeile unter dem Cursor
+    -- auf Rohtext zurueck, damit man normal editieren kann.
+    {
+        "MeanderingProgrammer/render-markdown.nvim",
+        dependencies = {
+            "nvim-treesitter/nvim-treesitter",
+            "nvim-tree/nvim-web-devicons",
+        },
+        ft = { "markdown" },
+        opts = {
+            heading = { sign = false },
+            code = { sign = false, width = "block", right_pad = 2 },
+        },
     },
 
     -- Autopairs
@@ -105,7 +121,14 @@ return {
             "williamboman/mason-lspconfig.nvim",
             "j-hui/fidget.nvim",
             "folke/neodev.nvim",
+            "hrsh7th/cmp-nvim-lsp",
+            -- installiert CLI-Tools (stylua) reproduzierbar via Mason
+            "WhoIsSethDaniel/mason-tool-installer.nvim",
         },
+        -- Server-Setups + LspAttach-Keymaps
+        config = function()
+            require("mymason")
+        end,
     },
     {
         "onsails/lspkind.nvim",
@@ -126,14 +149,19 @@ return {
         end,
     },
 
-    -- Formatter / Linter (none-ls = aktiver Fork von null-ls)
+    -- Formatting. Ruft die CLI-Tools direkt auf -- kein Fake-LSP-Server wie
+    -- frueher bei none-ls/null-ls.
     {
-        "nvimtools/none-ls.nvim",
-        config = function()
-            require("null-ls").setup()
-        end,
+        "stevearc/conform.nvim",
+        event = { "BufWritePre" },
+        cmd = { "ConformInfo" },
+        opts = {
+            formatters_by_ft = {
+                lua = { "stylua" },
+            },
+            -- kein format_on_save: formatiert wird bewusst per <leader>m
+        },
     },
-
 
     -- Completion
     {
@@ -141,7 +169,7 @@ return {
         dependencies = {
             "hrsh7th/cmp-nvim-lsp",
             "hrsh7th/cmp-nvim-lsp-signature-help",
-            "L3MON4D3/LuaSnip",
+            { "L3MON4D3/LuaSnip", build = "make install_jsregexp" },
             "saadparwaiz1/cmp_luasnip",
             "tzachar/cmp-fuzzy-buffer",
             "tzachar/fuzzy.nvim",

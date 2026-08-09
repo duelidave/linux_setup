@@ -44,6 +44,7 @@ info "System aktuell"
 step "Grundpakete installieren"
 sudo apt install -y \
     zsh tmux fzf htop bat curl wget git unzip \
+    ripgrep fd-find xclip \
     build-essential cmake pkg-config \
     libssl-dev libbz2-dev libreadline-dev libsqlite3-dev libffi-dev \
     liblzma-dev zlib1g-dev tk-dev \
@@ -53,6 +54,26 @@ sudo apt install -y \
     flatpak gnome-software-plugin-flatpak \
     exfat-fuse ntfs-3g
 info "Grundpakete"
+
+step "Neovim (PPA unstable)"
+# WICHTIG: Ubuntu 24.04 liefert nur 0.9.5. Die nvim-Config braucht >= 0.11
+# (nvim-lspconfig) bzw. >= 0.10 (mason 2.x) -- ohne PPA bricht der erste Start.
+if ! command -v nvim &>/dev/null || [ "$(nvim --version | head -1 | grep -oP 'v\K[0-9]+\.[0-9]+' | tr -d .)" -lt 11 ]; then
+    sudo apt install -y software-properties-common
+    sudo add-apt-repository -y ppa:neovim-ppa/unstable
+    sudo apt update
+    sudo apt install -y neovim
+    info "Neovim $(nvim --version | head -1)"
+else
+    info "Neovim bereits aktuell: $(nvim --version | head -1)"
+fi
+
+# Telescope sucht "fd", Ubuntu installiert es als "fdfind"
+if command -v fdfind &>/dev/null && ! command -v fd &>/dev/null; then
+    mkdir -p "$USER_HOME/.local/bin"
+    ln -sf "$(command -v fdfind)" "$USER_HOME/.local/bin/fd"
+    info "fd -> fdfind verlinkt"
+fi
 
 step "Docker CE"
 if ! command -v docker &>/dev/null; then
@@ -174,10 +195,16 @@ else
     info "pyenv bereits vorhanden"
 fi
 
-echo "  Python 3.10.4 installieren (dauert ein paar Minuten)..."
+# 3.13.13 = Alltags-Python (global). 3.10.4 bleibt nur fuer Altprojekte, die
+# per .python-version darauf pinnen (z.B. dev/schafkopf/python).
+echo "  Python 3.13.13 installieren (dauert ein paar Minuten)..."
+pyenv install -s 3.13.13
+pyenv global 3.13.13
+info "Python 3.13.13 (global)"
+
+echo "  Python 3.10.4 fuer Altprojekte installieren..."
 pyenv install -s 3.10.4
-pyenv global 3.10.4
-info "Python 3.10.4"
+info "Python 3.10.4 (nur via .python-version)"
 
 step "nvm + Node.js"
 if [ ! -d "$USER_HOME/.nvm" ]; then
@@ -236,10 +263,12 @@ ln -sf "$REPO_DIR/tmux/.tmux.conf" "$USER_HOME/.tmux.conf"
 info ".tmux.conf → linux_setup"
 
 mkdir -p "$USER_HOME/.config/nvim"
-# nvim: alle Dateien/Ordner aus dem Repo verlinken
+# nvim: alle Dateien/Ordner aus dem Repo verlinken.
+# -n ist entscheidend: ohne no-dereference legt ln den Link IN ein bereits
+# existierendes Verzeichnis (-> ~/.config/nvim/lua/lua statt Ersetzen).
 for item in "$REPO_DIR/nvim/"*; do
     name=$(basename "$item")
-    ln -sf "$item" "$USER_HOME/.config/nvim/$name"
+    ln -sfn "$item" "$USER_HOME/.config/nvim/$name"
 done
 info "nvim config → linux_setup"
 
@@ -295,7 +324,7 @@ if [ -n "$BACKUP_DIR" ]; then
     [ -f "$BACKUP_DIR/config/.gitconfig" ] && cp -a "$BACKUP_DIR/config/.gitconfig" "$USER_HOME/" && info ".gitconfig"
 
     # Config-Verzeichnisse
-    for dir in hcloud gh copyq terminator; do
+    for dir in gh copyq terminator; do
         if [ -d "$BACKUP_DIR/config/$dir" ]; then
             mkdir -p "$USER_HOME/.config/$dir"
             cp -a "$BACKUP_DIR/config/$dir/"* "$USER_HOME/.config/$dir/" 2>/dev/null || true
@@ -348,8 +377,7 @@ echo ""
 echo " 1. SSH-Key erstellen & deployen:"
 echo "      ssh-keygen -t ed25519 -C \"david@myllers-online.de\""
 echo "      ssh-copy-id nas"
-echo "      ssh-copy-id mars"
-echo "      (weitere Hosts: saturn, sol, hagrid, ...)"
+echo "      ssh-copy-id saturn"
 echo "      Danach: alte Keys aus ~/.ssh/ löschen"
 echo ""
 echo " 2. GNOME Extensions installieren:"
@@ -358,7 +386,6 @@ echo "      → Dash to Panel, Blur My Shell, Vitals, AppIndicator"
 echo ""
 echo " 3. Tools einrichten:"
 echo "      gh auth login"
-echo "      hcloud context activate mars"
 echo ""
 echo " 4. JetBrains Toolbox:"
 echo "      https://www.jetbrains.com/toolbox-app/"

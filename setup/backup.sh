@@ -87,12 +87,6 @@ mkdir -p "$BACKUP_DIR/config"
 # .gitconfig
 cp -a "$HOME/.gitconfig" "$BACKUP_DIR/config/" 2>/dev/null && info ".gitconfig"
 
-# hcloud (Hetzner CLI)
-if [ -d "$HOME/.config/hcloud" ]; then
-    cp -a "$HOME/.config/hcloud" "$BACKUP_DIR/config/"
-    info "hcloud"
-fi
-
 # gh (GitHub CLI)
 if [ -d "$HOME/.config/gh" ]; then
     cp -a "$HOME/.config/gh" "$BACKUP_DIR/config/"

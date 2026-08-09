@@ -20,5 +20,12 @@ end
 vim.opt.rtp:prepend(lazypath)
 
 require('core')
-require('lazy').setup('plugins', { ui = { border = "rounded" } })
-require('mymason')
+require('lazy').setup('plugins', {
+    ui = { border = "rounded" },
+    -- kein Plugin braucht luarocks -> hererocks-Bootstrap abschalten
+    rocks = { enabled = false },
+})
+-- mymason (mason + LSP-Server + null-ls) haengt an nvim-lspconfig und wird
+-- dort als config() geladen -- lazy garantiert dann, dass die Plugins vorher
+-- da sind. Frueher stand hier ein direktes require('mymason'), das beim ersten
+-- Start auf einem frischen System zwangslaeufig gebrochen ist.

@@ -10,6 +10,17 @@ vim.keymap.set('n', '<leader>fw', function() require('telescope.builtin').grep_s
 vim.keymap.set('n', '<leader>fb', function() require('telescope.builtin').buffers() end,     { desc = "[F]ind [B]uffers" })
 vim.keymap.set('n', '<leader>fh', function() require('telescope.builtin').help_tags() end,   { desc = "[F]ind [H]elp tags" })
 
+-- Zwischenablage: y/p nutzen durch clipboard=unnamedplus das System-Clipboard.
+-- Diese beiden umgehen es, wenn man es mal NICHT ueberschreiben will.
+-- (Blackhole-Register "_ verschluckt den Text.)
+vim.keymap.set('x', '<leader>p', '"_dP', { desc = "einfuegen, Clipboard behalten" })
+vim.keymap.set({ 'n', 'v' }, '<leader>x', '"_d', { desc = "loeschen ohne Clipboard" })
+
+-- Formatieren: conform (stylua & Co.), faellt auf den LSP-Server zurueck
+vim.keymap.set({ 'n', 'v' }, '<leader>m', function()
+    require('conform').format({ async = true, lsp_format = 'fallback' })
+end, { desc = "For[m]atieren" })
+
 -- LSP Diagnostics
 vim.keymap.set("n", "<leader>da", vim.diagnostic.open_float)
 vim.keymap.set("n", "<leader>dp", vim.diagnostic.goto_prev)

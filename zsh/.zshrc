@@ -54,6 +54,11 @@ plugins=(
 
 # User configuration
 source $ZSH/oh-my-zsh.sh
+
+# History: oh-my-zsh setzt SAVEHIST nur auf 10000 -> hier ueberschreiben
+HISTSIZE=200000
+SAVEHIST=200000
+
 # ZSH autosuggestion
 
 bindkey '^ ' autosuggest-accept
@@ -88,7 +93,7 @@ eval "$(pyenv init -)"
 alias reload=". ~/.zshrc"
 alias vi="nvim"
 alias vim="nvim"
-export PATH=$PATH:/opt/gradle/gradle-8.0.2/bin:~/dev/applications/stylua-linux-x86_64/:~/.local/bin:~/dev/applications/bin/stash-linux:/opt/nvim:/opt/nvim/bin
+#export PATH=$PATH:/opt/gradle/gradle-8.0.2/bin:~/dev/applications/stylua-linux-x86_64/:~/.local/bin:~/dev/applications/bin/stash-linux:/opt/nvim:/opt/nvim/bin
 
 # configure node version manager
 export NVM_DIR=~/.nvm
@@ -96,7 +101,13 @@ export NVM_DIR=~/.nvm
 alias node='unalias node ; unalias npm ; nvm use default ; node $@'
 alias npm='unalias node ; unalias npm ; nvm use default ; npm $@'
 
-[ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
+# fzf: Ctrl+R History-Suche, Ctrl+T Datei-Suche, Alt+C cd
+if [ -f ~/.fzf.zsh ]; then
+  source ~/.fzf.zsh                                    # git-Installation
+else
+  [ -f /usr/share/doc/fzf/examples/key-bindings.zsh ] && source /usr/share/doc/fzf/examples/key-bindings.zsh
+  [ -f /usr/share/doc/fzf/examples/completion.zsh ] && source /usr/share/doc/fzf/examples/completion.zsh
+fi
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
 # Created by `pipx` on 2024-03-12 09:37:38

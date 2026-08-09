@@ -66,16 +66,16 @@ vim.api.nvim_create_autocmd("LspAttach", {
 		vim.keymap.set("n", "<leader>D", vim.lsp.buf.type_definition, opts)
 		vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, opts)
 		vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, opts)
-		vim.keymap.set("n", "<leader>m", function()
-			vim.lsp.buf.format({ async = true })
-		end, opts)
+		-- <leader>m (Formatieren) liegt global in core/maps.lua, damit es auch
+		-- ohne angehaengten LSP-Server funktioniert
 	end,
 })
 
-local null_ls = require("null-ls")
-null_ls.setup({
-	sources = {
-		null_ls.builtins.formatting.stylua,
-		null_ls.builtins.completion.spell,
+-- CLI-Tools, die kein LSP-Server sind (Formatter/Linter). Mason legt sie nach
+-- ~/.local/share/nvim/mason/bin und prependet das selbst in Neovims PATH --
+-- damit unabhaengig davon, was die zsh im PATH hat.
+require("mason-tool-installer").setup({
+	ensure_installed = {
+		"stylua", -- Lua-Formatter, wird von conform.nvim aufgerufen
 	},
 })

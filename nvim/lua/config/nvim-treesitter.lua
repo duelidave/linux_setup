@@ -1,5 +1,6 @@
 require'nvim-treesitter.configs'.setup {
-  ensure_installed = { "c", "lua", "vim", "vimdoc", "query", "dart", "java", "javascript", "go", "typescript"},
+  -- markdown + markdown_inline werden von render-markdown.nvim gebraucht
+  ensure_installed = { "c", "lua", "vim", "vimdoc", "query", "dart", "java", "javascript", "go", "typescript", "markdown", "markdown_inline" },
 
   -- Install parsers synchronously (only applied to `ensure_installed`)
   sync_install = false,
