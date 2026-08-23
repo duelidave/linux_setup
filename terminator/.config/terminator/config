@@ -25,7 +25,7 @@
     custom_command = /bin/zsh -o ignoreeof
     bold_is_bright = True
     copy_on_selection = True
-    font = JetBrainsMono Nerd Font 11
+    font = DM Mono 11
     use_system_font = False
   [[Freya]]
     urgent_bell = True
@@ -38,7 +38,7 @@
     custom_command = /bin/zsh -o ignoreeof
     bold_is_bright = True
     copy_on_selection = True
-    font = JetBrainsMono Nerd Font 11
+    font = DM Mono 11
     use_system_font = False
   [[1984 Dark]]
     urgent_bell = True
@@ -52,7 +52,7 @@
     custom_command = /bin/zsh -o ignoreeof
     bold_is_bright = True
     copy_on_selection = True
-    font = JetBrainsMono Nerd Font 11
+    font = DM Mono 11
     use_system_font = False
 [layouts]
   [[default]]

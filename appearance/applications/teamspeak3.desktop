@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=TeamSpeak 3
+Comment=TeamSpeak 3 Client
+Exec=/home/dmueller/dev/applications/TeamSpeak3-Client-linux_amd64/ts3client_runscript.sh
+Icon=/home/dmueller/dev/linux_setup/appearance/applications/icons/teamspeak3.png
+Terminal=false
+Type=Application
+Categories=Network;AudioVideo;
+StartupWMClass=TeamSpeak 3

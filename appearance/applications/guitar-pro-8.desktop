@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Guitar Pro 8
+Comment=Tabulature editor
+Exec=wine "C:\\Program Files\\Arobas Music\\Guitar Pro 8\\GuitarPro.exe"
+Type=Application
+Icon=guitar-pro
+Terminal=false
+Categories=AudioVideo;Audio;
+StartupWMClass=guitarpro.exe

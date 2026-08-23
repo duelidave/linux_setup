@@ -25,8 +25,24 @@ npm install -g @anthropic-ai/claude-code
 In tmux: `prefix + I` (Plugins installieren).
 In nvim: `:Lazy restore`, `:TSUpdate`, `:checkhealth`.
 
-Per Hand zu installieren: GNOME Extensions (https://extensions.gnome.org) —
-Dash to Panel, Blur My Shell, Vitals, AppIndicator · JetBrains Toolbox · Cursor · ProtonVPN
+Per Hand zu installieren: JetBrains Toolbox · Cursor · ProtonVPN
+(GNOME Extensions, Theme, Icons, Cursor, Fonts laufen über `appearance/`, siehe unten.)
+
+## Aussehen / Theming
+
+Theme-Auswahl liegt in `appearance/themes.conf`.
+
+```bash
+~/dev/linux_setup/appearance/install-appearance.sh                 # GTK-Theme: Tokyonight
+~/dev/linux_setup/appearance/install-appearance.sh --theme nordic  # GTK-Theme: Nordic
+```
+
+Installiert: GTK-Theme (Tokyonight/Nordic), Icon-Theme (Tela), Terminal-Font
+(DM Mono + Symbols Nerd Font Mono als Icon-Fallback per Fontconfig), GNOME
+Extensions aus `themes.conf` (via `gext`), deaktiviert `ubuntu-dock` (Konflikt
+mit Dash to Panel), verlinkt `.desktop`-Overrides aus `appearance/applications/`
+nach `~/.local/share/applications/` (Icon-Fixes fuer Apps ohne Tela-Icon).
+Cursor bleibt GNOME-Standard.
 
 Optional Terminator-Themes:
 
@@ -115,6 +131,7 @@ pyenv local 3.10.4          # pinnt das aktuelle Projekt
 
 ```
 setup/          setup-ubuntu.sh, backup.sh, PLAN.md, rsync-excludes.txt
+appearance/     themes.conf, install-appearance.sh (GTK/Icons/Cursor/Fonts/Extensions)
 nvim/           init.lua, lazy-lock.json, lua/{core,config,mymason}
 zsh/            .zshrc
 tmux/           .tmux.conf

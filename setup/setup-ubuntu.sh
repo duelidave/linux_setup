@@ -342,26 +342,11 @@ if [ -n "$BACKUP_DIR" ]; then
 fi
 
 # ============================================================================
-# TEIL 5: GNOME Extensions
+# TEIL 5: Aussehen (GTK-/Icon-/Cursor-Theme, Fonts, GNOME Extensions)
 # ============================================================================
 
-step "GNOME Extensions"
-EXTENSIONS=(
-    "dash-to-panel@jderose9.github.com"
-    "blur-my-shell@aunetx"
-    "Vitals@CoreCoding.com"
-    "appindicatorsupport@rgcjonas.gmail.com"
-    "user-theme@gnome-shell-extensions.gcampax.github.com"
-    "drive-menu@gnome-shell-extensions.gcampax.github.com"
-)
-for ext in "${EXTENSIONS[@]}"; do
-    if gnome-extensions info "$ext" &>/dev/null; then
-        info "$ext (bereits vorhanden)"
-    else
-        # Extensions müssen über extensions.gnome.org oder manuell installiert werden
-        warn "$ext → manuell über https://extensions.gnome.org installieren"
-    fi
-done
+step "Aussehen (siehe appearance/themes.conf für die Theme-Auswahl)"
+"$REPO_DIR/appearance/install-appearance.sh"
 
 # ============================================================================
 # Zusammenfassung
@@ -380,9 +365,9 @@ echo "      ssh-copy-id nas"
 echo "      ssh-copy-id saturn"
 echo "      Danach: alte Keys aus ~/.ssh/ löschen"
 echo ""
-echo " 2. GNOME Extensions installieren:"
-echo "      https://extensions.gnome.org"
-echo "      → Dash to Panel, Blur My Shell, Vitals, AppIndicator"
+echo " 2. Theme-Auswahl in appearance/themes.conf eintragen und erneut laufen"
+echo "      lassen (GTK/Icon/Cursor-Theme sind dort standardmäßig leer):"
+echo "      $REPO_DIR/appearance/install-appearance.sh"
 echo ""
 echo " 3. Tools einrichten:"
 echo "      gh auth login"
