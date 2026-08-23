@@ -25,8 +25,12 @@ npm install -g @anthropic-ai/claude-code
 In tmux: `prefix + I` (Plugins installieren).
 In nvim: `:Lazy restore`, `:TSUpdate`, `:checkhealth`.
 
-Per Hand zu installieren: JetBrains Toolbox · Cursor · ProtonVPN
+Per Hand zu installieren: JetBrains Toolbox · Cursor · ProtonVPN ·
+Guitar Pro 8 (Wine, Kauf-Account) · Battle.net (via Lutris, Blizzard-Login)
 (GNOME Extensions, Theme, Icons, Cursor, Fonts laufen über `appearance/`, siehe unten.)
+
+Automatisiert: Firefox (snap), Steam, Lutris, TeamSpeak3-Client (Tarball nach
+`~/dev/applications/`).
 
 ## Aussehen / Theming
 

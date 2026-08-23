@@ -52,7 +52,7 @@ sudo apt install -y \
     keepassxc copyq terminator thunderbird \
     gnome-tweaks gnome-shell-extensions \
     flatpak gnome-software-plugin-flatpak \
-    exfat-fuse ntfs-3g
+    exfat-fuse ntfs-3g jq
 info "Grundpakete"
 
 step "Neovim (PPA unstable)"
@@ -154,6 +154,44 @@ flatpak install -y flathub com.discordapp.Discord || true
 flatpak install -y flathub org.signal.Signal || true
 flatpak install -y flathub com.spotify.Client || true
 info "Flatpaks (Discord, Signal, Spotify)"
+
+step "Firefox (snap)"
+if ! snap list firefox &>/dev/null; then
+    sudo snap install firefox
+    info "Firefox installiert"
+else
+    info "Firefox bereits installiert"
+fi
+
+step "Steam"
+sudo apt install -y steam-installer
+info "Steam"
+
+step "Lutris"
+sudo apt install -y lutris
+info "Lutris (Battle.net selbst danach manuell einrichten, siehe Zusammenfassung)"
+
+step "TeamSpeak3-Client"
+TS3_DIR="$USER_HOME/dev/applications/TeamSpeak3-Client-linux_amd64"
+if [ ! -d "$TS3_DIR" ]; then
+    TS3_JSON=$(curl -fsSL https://teamspeak.com/versions/client.json)
+    TS3_URL=$(echo "$TS3_JSON" | jq -r '.linux.x86_64.mirrors."teamspeak.com"')
+    TS3_SHA=$(echo "$TS3_JSON" | jq -r '.linux.x86_64.checksum')
+    # Absicherung: explizit Client v3 (nicht v6) -- Dateiname muss "TeamSpeak3-Client" sein.
+    if [[ "$(basename "$TS3_URL")" != TeamSpeak3-Client-* ]]; then
+        warn "TeamSpeak-API liefert kein v3-Paket mehr ($TS3_URL), uebersprungen"
+    else
+        TS3_RUN="$(mktemp --suffix=.run)"
+        curl -fsSL "$TS3_URL" -o "$TS3_RUN"
+        echo "${TS3_SHA}  ${TS3_RUN}" | sha256sum -c -
+        mkdir -p "$USER_HOME/dev/applications"
+        (cd "$USER_HOME/dev/applications" && yes | sh "$TS3_RUN")
+        rm -f "$TS3_RUN"
+        info "TeamSpeak3-Client installiert nach $TS3_DIR"
+    fi
+else
+    info "TeamSpeak3-Client bereits vorhanden"
+fi
 
 # ============================================================================
 # TEIL 2: User-Tools (kein sudo)
@@ -365,8 +403,8 @@ echo "      ssh-copy-id nas"
 echo "      ssh-copy-id saturn"
 echo "      Danach: alte Keys aus ~/.ssh/ löschen"
 echo ""
-echo " 2. Theme-Auswahl in appearance/themes.conf eintragen und erneut laufen"
-echo "      lassen (GTK/Icon/Cursor-Theme sind dort standardmäßig leer):"
+echo " 2. Theme-Auswahl (appearance/themes.conf) ggf. anpassen, Default ist"
+echo "      schon gesetzt (Tokyonight/Tela/DM Mono):"
 echo "      $REPO_DIR/appearance/install-appearance.sh"
 echo ""
 echo " 3. Tools einrichten:"
@@ -384,8 +422,17 @@ echo ""
 echo " 7. ProtonVPN:"
 echo "      https://protonvpn.com/support/linux-vpn-setup/"
 echo ""
-echo " 8. tmux Plugins laden:"
+echo " 8. Guitar Pro 8 (proprietär, braucht Kauf-Account):"
+echo "      Installer von https://www.guitar-pro.com herunterladen, per Wine"
+echo "      installieren (wine GuitarPro8-....exe)"
+echo ""
+echo " 9. Battle.net:"
+echo "      Lutris ist installiert -- 'battlenet' Installer-Skript in Lutris"
+echo "      suchen und ausfuehren (braucht Blizzard-Login)."
+echo "      Für W3Champions separat: eigener Wine-Prefix ~/Games/W3Champions"
+echo ""
+echo " 10. tmux Plugins laden:"
 echo "      tmux starten → prefix + I"
 echo ""
-echo " 9. Neu einloggen (für zsh als Default-Shell)"
+echo " 11. Neu einloggen (für zsh als Default-Shell)"
 echo ""
