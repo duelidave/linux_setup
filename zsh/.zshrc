@@ -15,12 +15,13 @@ bindkey "^k" kill-line
 # Set name of the theme to load --- if set to "random", it will
 # load a random theme each time oh-my-zsh is loaded, in which case,
 # to know which specific one was loaded, run: echo $RANDOM_THEME
-# See https://github.com/robbyrussell/oh-my-zsh/wiki/Themes
+# See https://github.com/robbyrussell/oh-my-https://github.com/robbyrussell/oh-my-zsh/wiki/Themeszsh/wiki/Themes
 hostname=$(hostname)
 case $hostname in
     nas)
-        ZSH_THEME="crunch"
+        ZSH_THEME="flazz"
         export PATH=/usr/local/bin:$PATH
+        export PATH=$PATH:/usr/local/go/bin
         ;;
     saturn)
         ZSH_THEME="cloud"
